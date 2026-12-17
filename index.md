@@ -1,3 +1,13 @@
+---
+title: Z Monitor 手表版隐私政策
+lang: zh-CN
+---
+
+<style>
+.markdown-body > h1:first-child:not([id]) {
+  display: none;
+}
+</style>
 # Z Monitor 手表版隐私政策
 
 - 适用范围：Z Monitor（鸿蒙手表版）
