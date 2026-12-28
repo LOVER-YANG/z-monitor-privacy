@@ -96,7 +96,7 @@ footer { border-top: 1px solid var(--rule); margin-top: 38px; padding-top: 20px;
     <strong>政策目录</strong>
     <nav aria-label="政策章节">
       <a href="#scope"><b>01</b>适用范围与首次使用</a>
-      <a href="#connection"><b>02</b>网络权限与相机认证</a>
+      <a href="#connection"><b>02</b>相机连接与认证</a>
       <a href="#control"><b>03</b>监看、拍摄与重连</a>
       <a href="#photos"><b>04</b>浏览照片与导出原片</a>
       <a href="#storage"><b>05</b>本地保存与清除记录</a>
@@ -118,7 +118,7 @@ footer { border-top: 1px solid var(--rule); margin-top: 38px; padding-top: 20px;
       <summary>查看政策目录</summary>
       <nav aria-label="政策章节">
         <a href="#scope"><b>01</b>适用范围与首次使用</a>
-        <a href="#connection"><b>02</b>网络权限与相机认证</a>
+        <a href="#connection"><b>02</b>相机连接与认证</a>
         <a href="#control"><b>03</b>监看、拍摄与重连</a>
         <a href="#photos"><b>04</b>浏览照片与导出原片</a>
         <a href="#storage"><b>05</b>本地保存与清除记录</a>
@@ -132,12 +132,8 @@ footer { border-top: 1px solid var(--rule); margin-top: 38px; padding-top: 20px;
     <p>启动时，应用读取本机的隐私选择和外观设置，并按屏幕尺寸、方向、折叠状态和可用空间调整界面。同意前不会连接相机。首次打开时，你可以选择「同意并继续」或「退出」。</p>
     <p>使用应用无需注册。应用没有接入广告或第三方统计服务，不会自动向运营者发送你的相机信息、画面、文件、设置或错误记录。</p>
 
-    <h2 id="connection">二、网络权限与相机认证</h2>
-    <p>应用声明以下两项系统权限。你发起连接或应用按你的设置尝试恢复连接时，手机会检查网络并访问指定的相机。</p>
-    <ul>
-      <li><strong>获取网络信息（<code>ohos.permission.GET_NETWORK_INFO</code>）</strong>用于识别可用网络类型和 WLAN 连接标识，确保相机请求通过对应的 Wi-Fi 发送。应用不读取 Wi-Fi 名称、路由器硬件地址或手机定位。</li>
-      <li><strong>网络访问（<code>ohos.permission.INTERNET</code>）</strong>用于通过佳能 Camera Control API（CCAPI）访问你输入或选定的局域网 IPv4 地址和端口，收发相机指令、状态、画面和文件。应用不扫描附近设备。</li>
-    </ul>
+    <h2 id="connection">二、相机连接与认证</h2>
+    <p>连接或重连时，应用会检查当前网络，通过 Wi-Fi 连接你指定的相机，方便你遥控拍摄、查看画面和传输照片。</p>
     <p>相机启用用户认证时，你输入的机身用户名和密码仅用于本次连接的摘要认证（Digest），不会写入本地存储。请使用相机专用的凭据。</p>
     <p><strong>HTTP 传输不加密。</strong>同一网络中的其他人可能看到控制信息、取景画面或照片。请使用相机热点或可信的局域网。若使用 HTTPS，相机证书需受系统信任并与相机 IP 地址匹配。</p>
 
