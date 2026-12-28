@@ -3,186 +3,218 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="R Monitor 鸿蒙手机版隐私政策。了解连接佳能相机、遥控拍摄和导出原片时使用的信息，以及如何清除记录和撤回同意。">
-<title>R Monitor 手机版隐私政策 · HarmonyOS</title>
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="R Monitor 鸿蒙手机版隐私政策。了解相机连接、拍摄与传图、系统授权、本机记录管理，以及后续会员和购买服务的安排。">
+<link rel="icon" type="image/png" sizes="512x512" href="./r2-iris.png">
+<link rel="apple-touch-icon" href="./r2-iris.png">
+<title>R Monitor · 隐私政策 · 鸿蒙手机版 1.0.0</title>
 <style>
-* { box-sizing: border-box }
-:root {
-  --paper: #fff; --ink: #18191e; --text: #30323b; --muted: #61636d;
-  --red: #b31535; --rule: #e2e2e7; --tint: #fff3f4;
+*{box-sizing:border-box}
+:root{--bg:#fcfdfc;--ink:#122c2b;--text:#253a3b;--muted:#516865;--accent:#007260;--rule:#d5e4df;--tint:#ecf6f2;--soft:#f4f8f6}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.9 -apple-system,BlinkMacSystemFont,"HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif;-webkit-text-size-adjust:100%}
+a{color:var(--accent);text-underline-offset:.22em;text-decoration-thickness:1px;overflow-wrap:anywhere}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a:hover,summary:hover{text-decoration:underline}
+header{border-bottom:1px solid var(--rule);background:var(--bg)}
+.bar,.wrap{margin:0 auto;max-width:1152px;padding:0 40px}
+.bar,.identity,footer{display:flex;align-items:center}
+.bar,footer{justify-content:space-between;gap:16px}
+.bar.standalone{padding-block:14px}
+.identity{font-size:21px;font-weight:750;letter-spacing:-.4px;gap:10px;color:var(--ink);flex-wrap:wrap}
+.platform{font-size:13px;letter-spacing:.02em;font-weight:450;color:var(--muted);border-left:1px solid var(--rule);padding-left:13px;margin-left:4px}
+.wrap{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(28px,5vw,76px);padding-top:48px;padding-bottom:55px}
+aside{min-width:0}
+.toc{position:sticky;top:26px;max-height:calc(100vh - 52px);overflow:auto}
+.toc strong{display:block;font-size:14px;color:var(--ink);margin-bottom:12px;letter-spacing:.08em}
+:is(.toc,details) nav a{display:flex;align-items:baseline;gap:10px;padding:8px 4px;text-decoration:none;line-height:1.65;color:var(--muted);font-size:14px}
+:is(.toc,details) nav a:hover{color:var(--accent);text-decoration:underline}
+:is(.toc,details) b{font-size:12px;letter-spacing:.04em;color:var(--accent);font-weight:550;min-width:18px;font-variant-numeric:tabular-nums}
+main{min-width:0;max-width:752px;overflow-wrap:anywhere;word-break:normal}
+h1,h2,h3{color:var(--ink);text-wrap:balance;line-height:1.45;font-weight:700}
+h1{font-size:clamp(26px,3.3vw,36px);letter-spacing:-.025em;margin:0 0 22px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;font-size:14px;color:var(--muted);line-height:1.7;background:var(--tint);border-radius:14px;padding:19px 24px;margin-bottom:28px}
+.meta span{min-width:0}
+.meta span:last-child,.meta span:nth-child(3),.meta span:nth-child(4){grid-column:1/-1}
+details{display:none}
+h2{font-size:23px;border-top:1px solid var(--rule);margin:38px 0 14px;padding-top:28px;scroll-margin-top:12px}
+h2:target{color:var(--accent)}
+h3{font-size:18px;color:var(--accent);margin:28px 0 8px}
+h3[id]{scroll-margin-top:24px}
+p{margin:0 0 15px}
+p.lead{color:var(--ink)}
+p.lead:first-of-type{font-weight:550}
+#contact{margin:34px 0 0;padding:14px 18px;background:var(--tint);border-radius:0 12px 12px 0;border-left:3px solid var(--accent);scroll-margin-top:20px;font-size:15px}
+#contact:target{outline:2px solid var(--accent);outline-offset:5px}
+#contact strong{font-size:18px;color:var(--ink)}
+#contact a{display:inline-block;padding-block:4px}
+#contact p{margin:5px 0}
+footer{font-size:13px;border-top:1px solid var(--rule);padding-top:24px;margin-top:38px;color:var(--muted)}
+@media(max-width:940px){
+ .wrap{display:block;max-width:816px;padding-top:32px}
+ .bar,.wrap{padding-left:28px;padding-right:28px}
+ aside{display:none}
+ details{display:block;margin:0 0 22px;border-block:1px solid var(--rule);padding:0 4px}
+ summary{cursor:pointer;color:var(--accent);font-size:15px;font-weight:650;padding:10px 0;min-height:46px}
+ details nav{margin:0 0 10px}
+ details nav a{min-height:42px}
+ details+h2{margin-top:0;border:0;padding-top:0}
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #121317; --ink: #fafafd; --text: #e2e2e8; --muted: #b7b8c2;
-    --red: #ff8699; --rule: #34363e; --tint: #2d1d24;
-  }
+@media(max-width:705px){
+ .bar,.wrap{padding-left:20px;padding-right:20px}
+ .bar{flex-wrap:wrap;gap:0;padding-top:14px}
+ .identity{width:100%;font-size:20px}
+ .wrap{padding-top:22px}
+ h1{font-size:clamp(23px,6.1vw,28px);margin:0 0 16px}
+ h2{font-size:20px;margin-top:28px;padding-top:20px}
+ h3{font-size:17px}
+ .meta{display:flex;flex-direction:column;font-size:13.5px;line-height:1.65;gap:5px;padding:14px 16px;margin-bottom:16px}
+ .meta a{overflow-wrap:anywhere}
+ body{line-height:1.85}
 }
-body {
-  margin: 0; background: var(--paper); color: var(--text);
-  font: 16px/1.9 system-ui, "HarmonyOS Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-  overflow-wrap: anywhere;
-}
-a { color: var(--red); text-underline-offset: .22em }
-a:focus-visible, summary:focus-visible { outline: 2px solid var(--red); outline-offset: 3px }
-header { border-bottom: 1px solid var(--rule) }
-.bar, .page { margin: auto; max-width: 1120px; padding-inline: clamp(18px, 5vw, 48px) }
-.bar, footer { display: flex; align-items: center; gap: 12px; flex-wrap: wrap }
-.bar { padding-block: 16px; font-size: 21px; font-weight: 750; color: var(--ink) }
-.bar span { color: var(--muted); font-size: 14px; font-weight: 450; margin-left: auto }
-.page { display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 48px; padding-block: 48px }
-aside { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow: auto; align-self: start }
-aside strong { font-size: 14px; letter-spacing: .1em; display: block; margin: 0 6px 12px }
-nav a { display: flex; gap: 12px; padding: 9px 6px; font-size: 15px; line-height: 1.75; color: var(--muted); text-decoration: none }
-nav b { font-variant-numeric: tabular-nums; color: var(--red); font-size: .9em; font-weight: 600 }
-nav a:hover, summary:hover { text-decoration: underline }
-details { display: none }
-h1, h2, strong { color: var(--ink) }
-h1, h2 { line-height: 1.45; text-wrap: balance }
-h1 { margin: 0 0 14px; font-size: clamp(25px, 3.5vw, 36px); letter-spacing: -.02em }
-h2 { font-size: clamp(20px, 2.3vw, 23px); border-top: 1px solid var(--rule); margin: 34px 0 16px; padding-top: 28px }
-h2:target { color: var(--red) }
-p { margin: 0 0 14px }
-.meta, footer { color: var(--muted); font-size: 14px }
-.meta { display: flex; gap: 3px 20px; flex-wrap: wrap; margin-bottom: 24px }
-.notice, #contact { background: var(--tint); padding: 18px 22px; border-radius: 0 14px 14px 0; border-left: 3px solid var(--red) }
-.notice p:last-child, #contact p:last-child { margin: 0 }
-#contact { margin-top: 24px; scroll-margin-block: 24px }
-#contact:target { outline: 2px solid var(--red); outline-offset: 4px }
-#contact strong { font-size: 18px }
-#contact a { display: inline-block; padding-block: 5px }
-ul { padding-left: 1.3em }
-li { margin-bottom: 12px }
-li::marker { color: var(--red) }
-footer { border-top: 1px solid var(--rule); margin-top: 38px; padding-top: 20px; justify-content: space-between }
-@media (max-width: 920px) {
-  .page { display: block; max-width: 810px; padding-block: 26px }
-  aside { display: none }
-  details { display: block; border-bottom: 1px solid var(--rule); margin: 14px 0 24px }
-  summary { color: var(--red); font-weight: 600; padding-block: 10px; cursor: pointer }
-  details nav { padding-bottom: 12px }
-  details + h2 { margin-top: 0; padding-top: 0; border: 0 }
-  .notice, #contact { padding: 14px 16px }
-  .meta { margin-bottom: 18px }
-  .bar { gap: 8px; font-size: 19px }
-  .bar span { font-size: 13px }
-}
-@media print {
-  header, aside, details, footer { display: none }
-  .page { display: block; padding: 0 }
-  h2 { break-after: avoid }
-  #contact { break-inside: avoid }
-}
+@media(max-width:350px){.bar,.wrap{padding-inline:14px}.platform{font-size:12px}}
+@media(prefers-color-scheme:dark){:root{--bg:#10211f;--ink:#f4f9f6;--text:#d9e7e2;--muted:#b6cbc5;--accent:#75dfc4;--tint:#1b3430;--rule:#324a46;--soft:#162c28}}
+@media print{body{background:white;font-size:11pt;color:black;--ink:black;--text:black;--muted:#333;--accent:#12473d;--rule:#ddd}header,aside,footer,details{display:none}.wrap{display:block;padding:0}main{max-width:none}.meta{padding:0;font-size:10pt;background:none}h2,h3{break-after:avoid}p{orphans:2;widows:2}}
+.identity img{display:block;width:38px;height:38px}
+.plan{color:var(--accent);font-size:.8em;font-weight:550;margin-left:.5em;white-space:nowrap}
+@media(max-width:430px){.plan{display:block;margin:4px 0 0}h2{ text-wrap:pretty }}
+p.plan-note{padding:12px 16px;border-left:3px solid var(--accent);background:var(--soft);font-size:15px}
+strong{color:var(--ink)}
 </style>
 </head>
 <body id="top">
 <header>
-  <div class="bar">
-    <svg aria-hidden="true" viewBox="0 0 256 256" width="36" height="36">
-      <rect width="256" height="256" fill="#111216" rx="58"/>
-      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-        <path stroke="#ff5364" stroke-width="12" d="M48 97V69Q48 54 63 54H96M160 54H193Q208 54 208 69V97M48 159V187Q48 202 63 202H96M160 202H193Q208 202 208 187V159"/>
-        <path stroke="#fafafc" stroke-width="17" d="M98 173V83H134A28 28 0 1 1 134 139H98M130 139L163 173"/>
-      </g>
-      <circle cx="132" cy="111" r="10" fill="#ff5364"/>
-    </svg>
-    R Monitor <span>HarmonyOS 手机版</span>
+  <div class="bar standalone">
+    <div class="identity"><img src="./r2-iris.png" alt="" width="38" height="38">R Monitor<span class="platform">鸿蒙手机版</span></div>
   </div>
 </header>
-<div class="page">
+<div class="wrap">
   <aside>
-    <strong>政策目录</strong>
-    <nav aria-label="政策章节">
-      <a href="#scope"><b>01</b>首次使用与收费说明</a>
-      <a href="#connection"><b>02</b>相机与网络连接</a>
-      <a href="#control"><b>03</b>监看、拍摄与重连</a>
-      <a href="#photos"><b>04</b>浏览照片与导出原片</a>
-      <a href="#storage"><b>05</b>本地设置与记录</a>
-      <a href="#withdraw"><b>06</b>授权管理与撤回同意</a>
-      <a href="#services"><b>07</b>信息共享与第三方服务</a>
-      <a href="#rights"><b>08</b>个人信息权利与政策更新</a>
-    </nav>
+    <div class="toc">
+      <strong>本页目录</strong>
+      <nav aria-label="章节导航">
+        <a href="#connection"><b>01</b>相机与网络连接</a>
+        <a href="#control"><b>02</b>监看、拍摄和相机照片</a>
+        <a href="#storage"><b>03</b>本地设置与系统权限</a>
+        <a href="#scope"><b>04</b>说明确认及可选服务</a>
+        <a href="#account"><b>05</b>华为账号与会员服务 · 计划</a>
+        <a href="#membership"><b>06</b>永久会员、订单与退款 · 计划</a>
+        <a href="#redemption"><b>07</b>兑换、体验与网络校时 · 计划</a>
+        <a href="#security"><b>08</b>连接安全与敏感信息保护</a>
+        <a href="#requests"><b>09</b>运营者收到的信息与处理方式</a>
+        <a href="#withdraw"><b>10</b>保存、退出与删除</a>
+        <a href="#services"><b>11</b>第三方服务、未成年人及政策更新</a>
+      </nav>
+    </div>
   </aside>
   <main>
-    <h1>R Monitor 手机版隐私政策</h1>
-    <div class="meta">
-      <span>适用版本　1.0.0</span><span>更新于 <time datetime="2026-12-28">2026 年 12 月 28 日</time></span><span>运营者　胡绍阳</span>
-    </div>
-    <div class="notice">
-      <p><strong>相机画面和原片不会自动上传给运营者。</strong>手机通过 Wi-Fi 直接连接您指定的佳能相机。取景画面在手机内存中处理。</p>
-      <p>您可以把照片保存到系统图库或选定的文件夹。<strong>清除记录或撤回同意后，这些文件仍会保留。</strong>请在图库或文件管理中单独删除。</p>
-    </div>
-    <details>
-      <summary>查看政策目录</summary>
-      <nav aria-label="政策章节">
-        <a href="#scope"><b>01</b>首次使用与收费说明</a>
-        <a href="#connection"><b>02</b>相机与网络连接</a>
-        <a href="#control"><b>03</b>监看、拍摄与重连</a>
-        <a href="#photos"><b>04</b>浏览照片与导出原片</a>
-        <a href="#storage"><b>05</b>本地设置与记录</a>
-        <a href="#withdraw"><b>06</b>授权管理与撤回同意</a>
-        <a href="#services"><b>07</b>信息共享与第三方服务</a>
-        <a href="#rights"><b>08</b>个人信息权利与政策更新</a>
-      </nav>
-    </details>
-    <h2 id="scope">一、首次使用与收费说明</h2>
-    <p>本政策适用于 R Monitor 鸿蒙手机版。手表版有独立的隐私政策。</p>
-    <p><strong>账号与收费。</strong>您无需注册或登录应用账号，就能连接佳能相机、监看、遥控拍摄和传图。当前版本没有应用内收费项目，尚未提供会员购买、兑换或试用服务。</p>
-    <p><strong>首次使用。</strong>启动时，应用读取本机的隐私选择和外观设置，并按屏幕尺寸、方向、折叠状态和可用空间调整界面。您可以选择「同意并继续」或「退出」。同意前应用不会连接相机。</p>
-    <p><strong>您的选择。</strong>同意本政策不会代替账号登录授权、系统权限授权或付款确认。今后如增加会员服务或需要新的系统权限，我们会在您使用相关功能前说明用途和选择方式。</p>
+    <article>
+      <h1>R Monitor V1.0.0 隐私政策</h1>
+      <div class="meta">
+        <span>更新日期　<time datetime="2026-12-28">2026 年 12 月 28 日</time></span>
+        <span>运营者　胡绍阳</span>
+        <span>适用范围　R Monitor 鸿蒙手机版 1.0.0，手表版另有隐私政策。</span>
+        <span>隐私政策页面　<a href="./" rel="noreferrer">https://lover-yang.github.io/z-monitor-privacy/r-monitor/mobile/</a></span>
+      </div>
+      <details>
+        <summary>查看目录</summary>
+        <nav aria-label="章节导航">
+          <a href="#connection"><b>01</b>相机与网络连接</a>
+          <a href="#control"><b>02</b>监看、拍摄和相机照片</a>
+          <a href="#storage"><b>03</b>本地设置与系统权限</a>
+          <a href="#scope"><b>04</b>说明确认及可选服务</a>
+          <a href="#account"><b>05</b>华为账号与会员服务 · 计划</a>
+          <a href="#membership"><b>06</b>永久会员、订单与退款 · 计划</a>
+          <a href="#redemption"><b>07</b>兑换、体验与网络校时 · 计划</a>
+          <a href="#security"><b>08</b>连接安全与敏感信息保护</a>
+          <a href="#requests"><b>09</b>运营者收到的信息与处理方式</a>
+          <a href="#withdraw"><b>10</b>保存、退出与删除</a>
+          <a href="#services"><b>11</b>第三方服务、未成年人及政策更新</a>
+        </nav>
+      </details>
+      <p class="lead">您无需登录应用账号，即可连接佳能相机、监看、遥控拍摄和传输照片。相机画面和照片在手机与相机之间传输，应用不会自动上传给运营者。</p>
+      <p class="lead">当前版本没有应用内收费项目。<a href="#account">第五至第七节</a>介绍后续计划提供的账号、会员购买和兑换服务。本版不会为这些服务请求账号授权、查询订单或扣款。</p>
 
-    <h2 id="connection">二、相机与网络连接</h2>
-    <p>您发起连接或应用按设置重连时，应用会检查当前网络类型和连接标识，通过 Wi-Fi 访问您指定的相机地址，用于遥控拍摄、查看画面和传输照片。应用不扫描附近的无线网络，也不读取手机定位。</p>
-    <p>如果相机要求验证身份，请输入相机专用的用户名和密码。应用仅用这些信息验证本次连接，不会保存用户名和密码。</p>
-    <p><strong>HTTP 传输不加密。</strong>同一网络中的其他人可能看到控制信息、取景画面或照片。请使用相机热点或可信的局域网。若使用 HTTPS，相机证书需受系统信任并与相机 IP 地址匹配。</p>
+      <h2 id="connection">一、相机与网络连接</h2>
+      <p>您可以在手机系统设置中连接相机热点，或让手机和相机接入同一局域网。点击连接时，应用核对网络类型和连接标识，通过 Wi-Fi 访问您输入或选定的相机地址和端口。应用不扫描附近的无线网络，不读取手机定位。</p>
+      <p>应用读取相机提供的型号、固件版本、机身序列号和可用功能，用来核对连接的相机，并根据机型和拍摄状态显示可用操作。若相机要求验证身份，请使用相机专用的用户名和密码。应用仅在本次连接中使用这些信息，不会把用户名和密码写入本地存储。</p>
+      <p>切到后台时，应用会断开相机连接。「回前台或掉线时重连一次」默认开启，可在「应用设置」中关闭。为核对重连对象，应用可在本次运行期间暂存相机地址、机身标识、固件版本和网络连接标识。</p>
+      <p>自动重连仅适用于控制页中无需验证身份的相机。手机仍连接原来的无线网络时，应用最多尝试重连一次，确认机身和固件版本未变后才恢复控制。传图时不会自动重连。重连后需手动开启取景，应用不会重发拍摄指令。断开前发出的指令可能仍会执行，请在相机上核对。</p>
 
-    <h2 id="control">三、监看、拍摄与重连</h2>
-    <p>应用读取相机提供的型号、固件版本、机身序列号和可用接口，用于核对机身并显示支持的功能。控制页会刷新电量、拍摄模式、曝光参数、对焦和录像等状态。操作相应控件时，应用向相机发送拍摄、对焦、录像或调整参数等指令。</p>
-    <p>监看时，应用在手机内存中解码和分析画面。照片和视频由相机按机身设置保存。再次手动连接同一台相机时，应用可按您之前保存的取景偏好，尝试读取相机已有的画面。</p>
-    <p>应用切到后台时会断开连接。「回前台或掉线时重连一次」默认开启。应用可在本次运行期间暂存相机地址、机身标识、固件版本和网络连接标识，供重连时核对。</p>
-    <p>自动重连仅适用于控制页中无需验证身份的相机。手机仍连接原来的无线网络时，应用最多尝试重连一次，确认是同一台相机且固件版本未变后才恢复控制。传图时不会自动重连。</p>
-    <p>恢复后需手动开启取景，应用不会重发拍摄等指令。已经发出的操作可能在断开后继续，请在机身上核对。您可在「应用设置」中关闭重连。</p>
+      <h2 id="control">二、监看、拍摄和相机照片</h2>
+      <p>应用在手机内存中显示和分析取景画面。控制页按需刷新电量、拍摄模式、曝光参数、对焦和录像状态。您遥控拍摄、对焦、录像或调整参数时，应用向相机发送相应指令。照片和视频由相机按机身设置保存。</p>
+      <h3 id="photos">浏览和保存原片</h3>
+      <p>进入「传图片」后，应用按需读取相机存储卡中的目录、文件名、大小、缩略图和预览图。按拍摄时间分组或核对 JPEG 与 RAW 配对时，应用可能读取照片头部。浏览和导出不会删除相机中的原片。</p>
+      <p>您可以通过系统保存按钮将单张 JPEG 照片存入图库，也可以选择本机文件夹，单张或批量导出 JPEG 和 RAW 原片。开启「双击缩略图下载」后，双击可将照片加入传图队列。多选时双击只切换选中状态。</p>
+      <p>为了避免重复导出，应用会读取所选文件夹中可能重复的文件并核对内容。写入过程中会创建临时文件，并在手机上记录目录摘要和临时文件标识。如果应用意外中断，再次选择同一目录时，应用会尝试清理经核对属于该次任务的未完成文件。</p>
+      <p><strong>原片可能包含人物影像、拍摄时间、位置和相机序列号。</strong>导出会保留文件中的这些信息，请在分享前检查。如果您开启了系统图库或文件同步，相应服务可能按您的设置同步已保存的照片。</p>
 
-    <h2 id="photos">四、浏览照片与导出原片</h2>
-    <p>进入「传图片」后，应用按需读取相机存储卡、目录、文件名、大小、缩略图及预览图。按拍摄时间分组或核对 JPEG 与 RAW 配对时，可能读取照片头部。浏览和传图不会删除相机中的原片。</p>
-    <ul>
-      <li><strong>保存到图库。</strong>点击系统保存按钮可将单张 JPEG 写入系统图库。应用不读取手机相册中的其他照片。</li>
-      <li><strong>导出到文件夹。</strong>通过系统选择器指定本机接收目录后，可单张或批量导出 JPEG 和 RAW。开启「双击缩略图下载」后，双击可将照片加入传图队列。多选时双击只切换选中状态。所选目录仅供本次传图使用，批量导出时无需逐张授权。应用会读取其中可能重复的文件，核对是否已经导出。退出传图后，下次导出需要重新选择目录。</li>
-      <li><strong>意外中断。</strong>写入时会创建临时文件，并在本机记录目录摘要、临时文件标识等清理信息。如果应用异常退出，重新选择同一目录时，应用会核对并尝试清理可确认的未完成文件。</li>
-    </ul>
-    <p><strong>原片可能含有人脸、位置、拍摄时间及相机序列号等信息。</strong>应用保留原片内容。请在分享前检查照片和附带的元数据。若您开启了系统图库或文件同步，保存的文件还可能由相应服务按您的设置同步。</p>
+      <h2 id="storage">三、本地设置与系统权限</h2>
+      <p>应用在手机上保存隐私选择、外观和功能开关。您在「我的相机」中添加的地址、备注和机身绑定信息也保存在本机，可逐条修改或移除。「记住上次连接地址」默认关闭。开启后，应用另存上次成功连接的地址和所选相机。</p>
+      <p>「记住逐机拍摄设置」默认开启。应用会记住常亮、快拍、快门联动对焦、倒计时和取景偏好。再次手动连接同一相机时，应用可按取景偏好尝试读取相机已有画面。</p>
+      <p>应用保存格式、命名和分组偏好。能够可靠识别机身时，应用会保留导出到文件夹的记录，所有机身合计最多 1000 条，超出时移除最早的记录。记录包括机身、来源和目录的摘要，以及文件名、大小、时间和校验值。无法可靠识别机身时，记录仅在当前传图会话中使用。</p>
+      <p>连接相机时，应用需要检查网络状态并通过无线网络传输指令和照片。保存到图库时，应用使用系统保存按钮，无需浏览手机相册里的其他照片。</p>
+      <p>通过系统文件选择器选定的文件夹仅供本次传图使用，批量导出时共用这次授权。退出传图后，再次导出需要重新选择目录。取消选择文件夹不影响浏览相机照片。</p>
 
-    <h2 id="storage">五、本地设置与记录</h2>
-    <p>应用在手机上保存本版隐私说明的同意记录、外观和部分功能开关。以下相机和传图记录也保存在本机，您可以按需更改或清除。</p>
-    <ul>
-      <li><strong>相机地址。</strong>「我的相机」保存您添加的地址、备注和机身绑定信息，可逐条修改或移除。「记住上次连接地址」默认关闭，开启后另存上次成功连接的地址和所选相机。关闭该项可清除上次连接记录。「清除相机地址」会一并移除上次地址和「我的相机」全部条目，保留逐机拍摄设置。</li>
-      <li><strong>逐机拍摄设置。</strong>默认记住常亮、快拍、快门联动对焦、倒计时和取景等偏好。应用根据可靠的机身标识在本机生成识别码，用来区分不同相机。该识别码仍可关联同一台相机。绑定记录和逐机设置不保存原始机身序列号。关闭「记住逐机拍摄设置」会清除这些拍摄偏好。</li>
-      <li><strong>传图设置和记录。</strong>本机保存格式、命名、分组等选择。如果能可靠识别相机，应用会保留以往导出到文件夹的记录。所有机身合计最多 1000 条，超出时移除最早的记录。记录含机身、来源和目录的摘要，以及导出文件名、大小、时间和校验值，用于防重和核对。无法可靠识别机身时，本次导出记录仅在当前会话使用。</li>
-    </ul>
-    <p>在传图队列中打开「导出记录」，点击「清除记录」并确认，可清除<strong>当前机身</strong>的记录。清除后，应用不能再按这些记录判断是否重复导出。</p>
-    <h2 id="withdraw">六、授权管理与撤回同意</h2>
-    <p><strong>系统授权。</strong>保存照片时，您可以通过系统保存按钮将单张 JPEG 照片存入图库，也可以通过系统文件选择器授权访问指定的文件夹。如果您取消选择文件夹，仍可浏览相机照片。您可以在手机系统设置中管理可撤回的权限。</p>
-    <p><strong>撤回同意。</strong>打开「应用设置」中的「隐私说明」。在紧凑布局下，这一项显示为「隐私与数据」。点击「撤回同意并清除地址」或「撤回同意」，按提示确认。</p>
-    <p>撤回后，应用返回隐私说明，清除相机地址、备注、绑定、逐机拍摄设置、传图偏好和各机身的导出记录。外观、部分开关和撤回后的选择仍保存在本机。如提示清除未完成，请检查本机应用存储。要清除其余应用内数据，可在手机系统设置中清除本应用的数据。</p>
-    <p><strong>已保存的文件需另外删除。</strong>保存到图库的照片请在系统图库中管理，导出到文件夹的原片请在文件管理中打开所选目录处理。相机存储卡上的文件由您在相机端管理。</p>
+      <h2 id="scope">四、说明确认及可选服务</h2>
+      <p>启动时，应用读取本机的隐私选择和外观设置，并根据屏幕尺寸、方向、折叠状态和可用空间调整界面。首次打开时，您可以阅读隐私说明，选择「同意并继续」或「退出」。同意前应用不会连接相机。</p>
+      <p>您可以在「应用设置」中重读隐私说明，关闭记住地址、逐机设置或自动重连等选项。阅读和同意隐私政策不会代替系统授权、账号登录或付款确认。</p>
 
-    <h2 id="services">七、信息共享与第三方服务</h2>
-    <p>应用通过手机系统提供的网络、文件选择和保存功能连接相机、导出照片。应用没有接入广告或第三方统计服务，不会自动向运营者发送您的相机信息、画面、原片、设置或错误记录。运营者不出售或出租个人信息。</p>
-    <p>本网页由 GitHub Pages 托管。访问网页时，GitHub 会出于安全目的记录访问者的 IP 地址，具体见 <a href="https://docs.github.com/zh/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">GitHub 隐私声明</a>。网页未添加统计脚本。应用内的隐私说明可离线阅读，无需访问本网页。</p>
-    <p>只有您主动发邮件时，运营者才会通过邮件收到您的邮箱地址、正文和附件，用于核实、处理和回复请求。邮件由双方的邮箱服务商传递。处理完成且无需继续保留后，我们会删除相关资料，法律另有保存要求的除外。</p>
+      <h2 id="account">五、华为账号与会员服务<span class="plan">后续计划</span></h2>
+      <p class="plan-note">第五至第七节所述服务尚未启用。正式开放前，我们会说明实际使用的信息、服务提供方、保存期限和管理方式，供您选择。</p>
+      <p>后续版本计划保留无需登录的基础功能，并提供普通登录和会员服务。使用会员服务时，计划通过华为账号确认您的身份，按账号区分会员资格、购买记录和相关偏好。</p>
+      <p>首次登录将由您主动发起。应用会按授权范围获取核对账号所需的标识。如果提供头像和昵称展示，将在您授权后读取相应资料。相机的用户名、密码与华为账号分开使用。</p>
+      <p>后续版本计划提供应用内退出登录入口。退出后可继续使用无需登录的功能。退出应用账号不会注销您的华为账号，也不会取消已完成的购买。</p>
 
-    <h2 id="rights">八、个人信息权利与政策更新</h2>
-    <p>您可以通过应用内的设置管理记录，也可联系运营者请求查阅、复制、更正、补充、删除个人信息，限制或拒绝处理、撤回同意、要求解释，或提出投诉。仅保存在手机或相机中的数据，运营者无法远程查看或删除。</p>
-    <p>本应用不专门面向儿童。未成年人请在监护人指导下使用。未满十四周岁的儿童请勿自行提交个人信息。监护人如发现儿童信息被误发，可联系我们核实和删除。</p>
-    <p>如发生个人信息安全事件，我们会及时采取补救措施，并依法履行通知和报告义务。本政策在本页更新。若基于同意处理信息的目的、方式或种类发生变化，我们会在变更生效前说明并重新征得同意。</p>
-    <section id="contact" aria-label="联系方式" tabindex="-1">
-      <strong>联系方式</strong>
-      <p>运营者　胡绍阳<br>隐私联系邮箱　<a href="mailto:hu.shaoyang@qq.com">hu.shaoyang@qq.com</a></p>
-      <p>请注明「R Monitor 手机版」和请求事项。我们会在必要范围内核实身份，在收到来信后 15 个工作日内核查、处理并反馈结果。如需补充资料或无法办理，我们会说明原因。</p>
-      <p>请勿发送密码、认证信息或完整机身序列号。反馈问题时可提供应用版本、相机型号、固件和操作步骤。请先遮挡截图中的相机地址、人脸等无关信息。</p>
-    </section>
-    <footer><span>R Monitor · 鸿蒙手机版</span><a href="#top">回到顶部 ↑</a></footer>
+      <h2 id="membership">六、永久会员、订单与退款<span class="plan">后续计划</span></h2>
+      <p>计划通过华为应用内购买提供永久会员，采用<strong>一次买断、不自动续费</strong>的方式。会员页将列出适用功能和华为返回的价格。购买前请确认相机支持您需要的功能，并在收银台核对账号、商品和实付金额。</p>
+      <p>只有您主动选择购买并在华为收银台确认付款后，才会产生费用。查看价格、核对订单、补发权益和恢复购买均不收费。</p>
+      <p>为确认付款结果、处理未完成的订单和恢复购买，应用计划通过华为服务核对账号标识、商品、订单号、购买凭据和订单状态，并在手机上保存必要的权益核验记录。购买核验无需提交相机照片、拍摄参数或机身密码。</p>
+      <p>如果付款后权益未到账，您可先使用原购买账号核对订单或恢复购买，避免重复付款。退款将按华为购买渠道的流程办理。核实订单已退款或撤销后，应用将更新该笔订单对应的权益。通过有效兑换码取得的资格将单独核对。</p>
+
+      <h2 id="redemption">七、兑换、体验与网络校时<span class="plan">后续计划</span></h2>
+      <p>后续计划支持专属码和通用码兑换，以及由您主动领取的会员体验。生成申请码、复制、扫码、选择图片和提交兑换将由您操作。扫码或选图时仅处理本次扫描的内容或您选定的图片。</p>
+      <p>领取体验无需付款，体验到期不会自动购买会员。为核对有效期和领取次数，应用计划保存与账号和本机相关的体验记录。实际体验时长、领取条件和到期时间会在领取前展示。</p>
+      <p>核对通用码期限、体验期或订单查询间隔时，可能需要向授时服务请求时间。服务商会收到您的网络出口 IP 地址。启用前会列明服务商、请求时机及校时失败对相关功能的影响。</p>
+
+      <h2 id="security">八、连接安全与敏感信息保护</h2>
+      <p><strong>HTTP 传输不加密。</strong>同一网络中的其他人可能看到控制信息、取景画面或照片。请使用相机热点或可信的局域网。若使用 HTTPS，相机证书需受手机系统信任并与相机 IP 地址匹配。</p>
+      <p>应用根据可靠的机身标识在本机生成识别码，用来区分不同相机。该识别码仍可关联同一台相机。绑定记录和逐机设置不保存原始机身序列号。</p>
+      <p>后续如需在卸载后保留购买、兑换或体验凭证，以便重装时恢复权益，我们会在启用前说明保留的信息、恢复条件以及清除方法。</p>
+
+      <h2 id="requests">九、运营者收到的信息与处理方式</h2>
+      <p>当前版本不会自动向运营者发送您的相机信息、画面、原片、设置或错误记录。您主动发邮件时，运营者会收到您的邮箱地址、正文和附件，用于核实、处理和回复请求。邮件由双方的邮箱服务商传递。处理完成且无需继续保留后，我们会删除相关资料，法律另有保存要求的除外。</p>
+      <p>后续如开放专属码申请，您主动向运营者发送申请码时，运营者将收到其中的账号绑定标识和设备公钥，用于核对申请、签发兑换码和处理补发请求。发送前会告知申请码包含的信息和签发记录的保存方式。</p>
+
+      <h2 id="withdraw">十、保存、退出与删除</h2>
+      <h3>清除相机和传图记录</h3>
+      <p>关闭「记住上次连接地址」可清除上次连接记录。「清除相机地址」还会移除「我的相机」全部条目，保留逐机拍摄设置。如需一并删除拍摄偏好，请关闭「记住逐机拍摄设置」。</p>
+      <p>在传图队列中打开「导出记录」，点击「清除记录」并确认，可清除当前机身的导出记录。清除后，应用无法再按这些记录判断是否重复导出。</p>
+      <h3>管理授权和撤回同意</h3>
+      <p>您可以在手机系统设置中管理可撤回的权限。撤回某项授权可能影响依赖该授权的功能。</p>
+      <p>如需撤回隐私同意，请在「应用设置」中打开「隐私说明」。紧凑布局下，这一项显示为「隐私与数据」。点击「撤回同意并清除地址」或「撤回同意」，按提示确认。</p>
+      <p>撤回后，应用返回隐私说明，清除相机地址、备注、绑定、逐机拍摄设置、传图偏好和各机身的导出记录。外观、部分开关和撤回后的选择仍保存在本机。如提示清除未完成，请检查应用存储。您也可以在手机系统设置中清除本应用的数据。</p>
+      <p><strong>清除记录或撤回同意后，已保存的文件仍会保留。</strong>请在系统图库中管理保存到图库的照片，在文件管理中打开所选目录删除已导出的原片。相机存储卡上的文件由您在相机端管理。</p>
+      <h3>行使个人信息权利</h3>
+      <p>您可以联系运营者请求查阅、复制、更正、补充、删除个人信息，限制或拒绝处理，撤回同意，要求解释或提出投诉。仅保存在手机或相机中的数据，运营者无法远程查看或删除。</p>
+
+      <h2 id="services">十一、第三方服务、未成年人及政策更新</h2>
+      <h3>系统与网页服务</h3>
+      <p>当前版本使用手机系统提供的网络、文件选择和保存功能连接相机、导出照片，未接入广告或第三方统计服务。运营者不出售或出租个人信息。</p>
+      <p>本网页由 GitHub Pages 托管。访问网页时，GitHub 会出于安全目的记录访问者的 IP 地址，具体见 <a href="https://docs.github.com/zh/site-policy/privacy-policies/github-general-privacy-statement" rel="noreferrer">GitHub 隐私声明</a>。网页未添加统计脚本。应用内隐私说明可离线阅读，无需访问本网页。</p>
+      <h3>未成年人和监护人</h3>
+      <p>本应用不专门面向儿童。未成年人请在监护人指导下使用。未满十四周岁的儿童请勿自行提交个人信息。监护人如发现儿童信息被误发，可联系我们核实和删除。</p>
+      <h3 id="rights">政策更新与反馈</h3>
+      <p>如发生个人信息安全事件，我们会及时采取补救措施，并依法履行通知和报告义务。本政策在本页更新。若基于同意处理信息的目的、方式或种类发生变化，我们会在变更生效前说明并重新征得同意。</p>
+      <p>如需咨询、投诉或行使个人信息权利，请注明「R Monitor 手机版」和请求事项。我们会在必要范围内核实身份，在收到来信后 15 个工作日内核查、处理并反馈结果。如需补充资料或无法办理，我们会说明原因。</p>
+      <section id="contact" aria-label="联系方式" tabindex="-1">
+        <strong>联系方式</strong>
+        <p>运营者　胡绍阳</p>
+        <p>隐私联系邮箱　<a href="mailto:hu.shaoyang@qq.com">hu.shaoyang@qq.com</a></p>
+        <p>请勿发送密码、完整序列号、兑换码或支付凭据。反馈问题时可提供应用版本、相机型号、固件和操作步骤。请先遮挡截图中的账号、相机地址和人脸等无关信息。</p>
+      </section>
+      <footer><span>R Monitor · 鸿蒙手机版</span><a href="#top">回到顶部 ↑</a></footer>
+    </article>
   </main>
 </div>
 </body>
